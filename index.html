@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat RPC Distribuído</title>
+</head>
+<body>
+  <h2>Chat RPC</h2>
+  <input id="usuario" placeholder="Seu nome">
+  <button onclick="iniciar()">Entrar</button>
+  <div id="chat" style="border:1px solid #ccc;height:200px;overflow:auto;margin:10px 0;"></div>
+  <input id="mensagem" placeholder="Mensagem...">
+  <button onclick="enviar()">Enviar</button>
+
+  <script>
+    // coloque o link público EXATO da porta 8000:
+    // Cole aqui o link EXATO que aparece na aba "Portas" para a 8000
+    const servidor = "https://cautious-space-garbanzo-qpqwp9564xjcg5g-8000.app.github.dev/";
+    let ultimo = 0;
+    let usuario = "";
+    let ativo = false;
+
+    function xmlrpc(method, params) {
+      const body = `<?xml version="1.0"?>
+      <methodCall>
+        <methodName>${method}</methodName>
+        <params>${params.map(p => `<param><value><string>${p}</string></value></param>`).join('')}</params>
+      </methodCall>`;
+
+      return fetch(servidor, {
+        method: "POST",
+        headers: { "Content-Type": "text/xml" },
+        body
+      }).then(r => r.text());
+    }
+
+    async function iniciar() {
+      usuario = document.getElementById("usuario").value.trim();
+      if (!usuario) return alert("Digite seu nome!");
+      await xmlrpc("registrar_cliente", [usuario]);
+      ativo = true;
+      receber();
+      setInterval(receber, 1500);
+    }
+
+    async function enviar() {
+      if (!ativo) return alert("Entre no chat primeiro!");
+      const msg = document.getElementById("mensagem").value;
+      if (!msg.trim()) return;
+      await xmlrpc("enviar_mensagem", [usuario, msg]);
+      document.getElementById("mensagem").value = "";
+    }
+
+    async function receber() {
+      const res = await xmlrpc("receber_mensagens", [ultimo]);
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(res, "text/xml");
+
+      // Pega todas as <string> que são mensagens
+      const strings = xml.getElementsByTagName("string");
+      if (strings.length > 0) {
+        for (let i = 0; i < strings.length; i++) {
+          const texto = strings[i].textContent;
+          document.getElementById("chat").innerHTML += texto + "<br>";
+        }
+        ultimo += strings.length - 1; // o último índice vem como segundo valor
+        const chatDiv = document.getElementById("chat");
+        chatDiv.scrollTop = chatDiv.scrollHeight;
+      }
+    }
+  </script>
+</body>
+</html>
