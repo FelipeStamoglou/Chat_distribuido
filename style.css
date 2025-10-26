@@ -1,0 +1,198 @@
+/* ====== LAYOUT GERAL ====== */
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f4f5fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* ====== CONTAINER DO CHAT ====== */
+.chat-container {
+  background-color: white;
+  width: 380px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ====== CABEÇALHO ====== */
+.chat-header {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+
+
+/* ====== ÁREA DE LOGIN ====== */
+.login-area {
+  padding: 20px;
+  text-align: center;
+}
+
+.login-area h3 {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.login-area input {
+  width: 70%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.login-area button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.login-area button:hover {
+  background-color: #005dc1;
+}
+
+
+/* ====== CHAT ====== */
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.status {
+  font-size: 13px;
+  color: #2b7a0b;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* ===== ESTILOS DAS MENSAGENS ===== */
+.msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.msg.eu {
+  background-color: #007bff;
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.msg.outro {
+  background-color: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.msg.status {
+  background-color: #dff0d8;
+  color: #2e7d32;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 500;
+  margin: 10px auto;
+  padding: 6px 10px;
+}
+
+
+/* ====== CHAT ====== */
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.status {
+  font-size: 13px;
+  color: #2b7a0b;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.mensagens {
+  flex: 1;
+  height: 280px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.mensagem {
+  max-width: 75%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin: 5px;
+  line-height: 1.3em;
+  word-wrap: break-word;
+}
+
+.mensagem.voce {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end;
+}
+
+.mensagem.outro {
+  background-color: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+}
+
+/* ====== AVISO DIGITANDO ====== */
+.digitando {
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+  margin: 4px 10px;
+  min-height: 18px;
+}
+
+/* ====== INPUT ====== */
+.input-area {
+  display: flex;
+  gap: 5px;
+  border-top: 1px solid #ddd;
+  padding: 8px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.input-area button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.input-area button:hover {
+  background-color: #005dc1;
+}

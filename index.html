@@ -1,58 +1,36 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
-  <title>Chat via Gateway</title>
+  <title>Chat Distribuído</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h2>Chat Distribuído</h2>
-  <input id="usuario" placeholder="Seu nome">
-  <button onclick="entrar()">Entrar</button>
-  <div id="chat" style="border:1px solid #ccc;height:200px;overflow:auto;margin:10px 0;"></div>
-  <input id="msg" placeholder="Mensagem">
-  <button onclick="enviar()">Enviar</button>
+  <div class="chat-container">
+    <div class="chat-header">
+      <span class="chat-icon">💬</span>
+      <h2>Chat Distribuído</h2>
+    </div>
 
-  <script>
-    const servidor = window.location.origin + "/"; // mesma porta do gateway (8080)
-    let nome = "";
-    let ultimo = 0;
+    <div id="loginArea" class="login-area">
+      <h3>Digite seu nome para entrar</h3>
+      <input type="text" id="nome" placeholder="Seu nome">
+      <button onclick="entrar()">Entrar</button>
+    </div>
 
-    async function entrar() {
-      nome = document.getElementById("usuario").value.trim();
-      if (!nome) return alert("Digite um nome!");
-      await fetch(servidor, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ op: "registrar", nome })
-      });
-      setInterval(receber, 1500);
-    }
+    <div id="chatArea" class="chat-area" style="display: none;">
+      <div id="status" class="status"></div>
+      <div id="mensagens" class="mensagens"></div>
+      
+      <div class="input-area">
+        <input id="msg" placeholder="Digite sua mensagem..." autocomplete="off">
+        <button onclick="enviar()">Enviar</button>
+      </div>
+    </div>
+  </div>
 
-    async function enviar() {
-      const texto = document.getElementById("msg").value;
-      if (!texto) return;
-      await fetch(servidor, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ op: "enviar", nome, texto })
-      });
-      document.getElementById("msg").value = "";
-    }
-
-    async function receber() {
-      const res = await fetch(servidor, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ op: "receber", ultimo })
-      });
-      const data = await res.json();
-      data.mensagens.forEach(m => {
-        document.getElementById("chat").innerHTML += m + "<br>";
-      });
-      ultimo = data.total;
-      const chat = document.getElementById("chat");
-      chat.scrollTop = chat.scrollHeight;
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
-</html>
+
