@@ -1,33 +1,62 @@
+/* ------------------------------------------------------------
+   Este arquivo define o ESTILO VISUAL da interface do sistema
+   de chat distribuído. Ele é responsável pela aparência e
+   organização dos elementos visuais no navegador.
+
+   O CSS atua como a camada de apresentação da aplicação,
+   complementando o HTML (estrutura) e o JavaScript (lógica).
+   O design busca ser simples, limpo e responsivo, permitindo
+   uma experiência fluida tanto no envio quanto na leitura das mensagens.
+------------------------------------------------------------ */
+
 /* ====== LAYOUT GERAL ====== */
 body {
+  /* Define fonte padrão para toda a página */
   font-family: 'Segoe UI', Tahoma, sans-serif;
+
+  /* Cor de fundo neutra e clara */
   background-color: #f4f5fb;
+
+  /* Centraliza o container do chat vertical e horizontalmente */
   display: flex;
   align-items: center;
   justify-content: center;
+
+  /* Ocupa toda a altura da janela */
   height: 100vh;
+
+  /* Remove margens padrão do navegador */
   margin: 0;
 }
 
 /* ====== CONTAINER DO CHAT ====== */
 .chat-container {
+  /* Define o bloco principal do chat */
   background-color: white;
   width: 380px;
+
+  /* Bordas arredondadas e sombra para dar destaque */
   border-radius: 10px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  /* Oculta qualquer conteúdo que ultrapasse as bordas */
   overflow: hidden;
 }
 
 /* ====== CABEÇALHO ====== */
 .chat-header {
+  /* Cor de fundo azul padrão */
   background-color: #007bff;
   color: white;
+
+  /* Espaçamento interno e alinhamento horizontal dos elementos */
   padding: 10px 15px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+/* Título dentro do cabeçalho */
 .chat-header h2 {
   margin: 0;
   font-size: 18px;
@@ -37,15 +66,18 @@ body {
 
 /* ====== ÁREA DE LOGIN ====== */
 .login-area {
+  /* Centraliza o conteúdo e adiciona espaçamento */
   padding: 20px;
   text-align: center;
 }
 
+/* Estilo do texto de instrução */
 .login-area h3 {
   margin-bottom: 10px;
   font-weight: bold;
 }
 
+/* Campo de entrada do nome */
 .login-area input {
   width: 70%;
   padding: 8px;
@@ -54,6 +86,7 @@ body {
   border-radius: 5px;
 }
 
+/* Botão de entrada */
 .login-area button {
   background-color: #007bff;
   color: white;
@@ -63,18 +96,20 @@ body {
   cursor: pointer;
 }
 
+/* Efeito de destaque ao passar o mouse */
 .login-area button:hover {
   background-color: #005dc1;
 }
 
 
-/* ====== CHAT ====== */
+/* ====== ÁREA PRINCIPAL DO CHAT ====== */
 .chat-area {
   display: flex;
   flex-direction: column;
   padding: 10px;
 }
 
+/* Mensagens de status (como “conectado”, “novo usuário entrou”, etc.) */
 .status {
   font-size: 13px;
   color: #2b7a0b;
@@ -82,7 +117,8 @@ body {
   margin-bottom: 10px;
 }
 
-/* ===== ESTILOS DAS MENSAGENS ===== */
+/* ====== ESTILOS DAS MENSAGENS ====== */
+/* Classe base para todas as mensagens */
 .msg {
   max-width: 75%;
   padding: 8px 12px;
@@ -93,6 +129,7 @@ body {
   word-wrap: break-word;
 }
 
+/* Mensagem enviada pelo próprio usuário */
 .msg.eu {
   background-color: #007bff;
   color: #fff;
@@ -100,6 +137,7 @@ body {
   border-bottom-right-radius: 0;
 }
 
+/* Mensagem recebida de outro usuário */
 .msg.outro {
   background-color: #e9ecef;
   color: #333;
@@ -107,6 +145,7 @@ body {
   border-bottom-left-radius: 0;
 }
 
+/* Mensagem de status do sistema */
 .msg.status {
   background-color: #dff0d8;
   color: #2e7d32;
@@ -132,13 +171,15 @@ body {
   margin-bottom: 10px;
 }
 
+/* ====== LISTAGEM DAS MENSAGENS ====== */
 .mensagens {
-  flex: 1;
-  height: 280px;
-  overflow-y: auto;
+  flex: 1;  /* Ocupa o espaço restante do container */
+  height: 280px; /* Altura fixa para o painel de mensagens */
+  overflow-y: auto; /* Permite rolagem vertical */
   margin-bottom: 10px;
 }
 
+/* ====== BOLHAS DE MENSAGEM ====== */
 .mensagem {
   max-width: 75%;
   padding: 8px 10px;
@@ -148,28 +189,22 @@ body {
   word-wrap: break-word;
 }
 
+/* Estilo da mensagem do próprio usuário */
 .mensagem.voce {
   background-color: #007bff;
   color: white;
   align-self: flex-end;
 }
 
+/* Estilo da mensagem de outro usuário */
 .mensagem.outro {
   background-color: #e9ecef;
   color: #333;
   align-self: flex-start;
 }
 
-/* ====== AVISO DIGITANDO ====== */
-.digitando {
-  font-size: 13px;
-  color: #555;
-  font-style: italic;
-  margin: 4px 10px;
-  min-height: 18px;
-}
 
-/* ====== INPUT ====== */
+/* ====== ÁREA DE INPUT ====== */
 .input-area {
   display: flex;
   gap: 5px;
@@ -177,6 +212,7 @@ body {
   padding: 8px;
 }
 
+/* Campo de texto */
 .input-area input {
   flex: 1;
   padding: 8px;
@@ -184,6 +220,7 @@ body {
   border-radius: 5px;
 }
 
+/* Botão de envio */
 .input-area button {
   background-color: #007bff;
   color: white;
@@ -193,6 +230,7 @@ body {
   cursor: pointer;
 }
 
+/* Efeito hover no botão de envio */
 .input-area button:hover {
   background-color: #005dc1;
 }

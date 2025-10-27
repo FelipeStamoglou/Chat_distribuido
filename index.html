@@ -1,29 +1,57 @@
+  <!-------------------------------------------------------------
+  Este arquivo representa a INTERFACE WEB do sistema de chat distribuído.
+  Ele é responsável pela interação direta com o usuário, permitindo o envio
+  e recebimento de mensagens em tempo real.
+
+  O front-end se comunica com o servidor gateway (gateway_server.py)
+  por meio de requisições HTTP. Este, por sua vez, se comunica com o
+  servidor RPC (chat_server.py) para efetuar as chamadas remotas.
+
+  Assim, este documento é a camada de apresentação da arquitetura
+  cliente-servidor distribuída.
+-------------------------------------------------------------->
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <title>Chat Distribuído</title>
+  <!-- Importa o arquivo CSS responsável pela estilização da interface -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Contêiner principal que engloba todo o layout do chat -->
   <div class="chat-container">
+
+    <!-- Cabeçalho do chat, contendo título e ícone -->
     <div class="chat-header">
       <span class="chat-icon">💬</span>
       <h2>Chat Distribuído</h2>
     </div>
 
+    <!-- Área de login visível apenas enquanto o usuário não entra no chat -->
     <div id="loginArea" class="login-area">
       <h3>Digite seu nome para entrar</h3>
+
+      <!-- Campo de entrada do nome do usuário -->
       <input type="text" id="nome" placeholder="Seu nome">
+
+      <!-- Botão que chama a função 'entrar()' definida no script.js -->
       <button onclick="entrar()">Entrar</button>
     </div>
 
+    <!-- Área principal do chat (oculta até o login ser realizado) -->
     <div id="chatArea" class="chat-area" style="display: none;">
+
+      <!-- Exibe informações de status do chat (como conexão ou atualizações) -->
       <div id="status" class="status"></div>
+
+      <!-- Área dinâmica onde as mensagens enviadas e recebidas são exibidas -->
       <div id="mensagens" class="mensagens"></div>
       
+
+      <!-- Seção inferior onde o usuário digita e envia mensagens -->
       <div class="input-area">
         <input id="msg" placeholder="Digite sua mensagem..." autocomplete="off">
         <button onclick="enviar()">Enviar</button>
@@ -31,6 +59,7 @@
     </div>
   </div>
 
+  <!-- Importa o script principal que controla a lógica do front-end -->
   <script src="script.js"></script>
 </body>
 
